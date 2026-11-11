@@ -22,6 +22,8 @@ const previewConfig: Record<string, { icon: typeof UtensilsCrossed; gradient: st
 interface ProjectPreviewProps {
   projectId: string
   name: string
+  /** App icon / logo to show instead of the generic category icon. */
+  image?: string
   /** Standalone use (e.g. in the case-study modal) draws its own border/
    * rounding/shadow. Inside a card, the card supplies that chrome instead,
    * so the preview only needs its top corners rounded to match. */
@@ -34,7 +36,7 @@ interface ProjectPreviewProps {
  * a live site that may change over time. Swap in a real <img> once
  * up-to-date screenshots are captured.
  */
-export function ProjectPreview({ projectId, name, bordered = true }: ProjectPreviewProps) {
+export function ProjectPreview({ projectId, name, image, bordered = true }: ProjectPreviewProps) {
   const config = previewConfig[projectId] ?? { icon: LayoutTemplate, gradient: 'from-accent/20 to-transparent' }
   const Icon = config.icon
 
@@ -55,8 +57,19 @@ export function ProjectPreview({ projectId, name, bordered = true }: ProjectPrev
         className={`relative flex aspect-[16/10] items-center justify-center bg-gradient-to-br ${config.gradient} bg-bg-soft`}
       >
         <div className="grid-fade absolute inset-0 opacity-40" aria-hidden="true" />
-        <Icon size={64} className="text-fg/25" strokeWidth={1.25} aria-hidden="true" />
-        <span className="sr-only">{name} preview</span>
+        {image ? (
+          <img
+            src={image}
+            alt={`${name} icon`}
+            loading="lazy"
+            className="relative h-24 w-24 rounded-[22%] object-cover shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] sm:h-28 sm:w-28"
+          />
+        ) : (
+          <>
+            <Icon size={64} className="text-fg/25" strokeWidth={1.25} aria-hidden="true" />
+            <span className="sr-only">{name} preview</span>
+          </>
+        )}
       </div>
     </div>
   )

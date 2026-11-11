@@ -58,7 +58,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="mt-6">
-          <ProjectPreview projectId={project.id} name={project.name} />
+          <ProjectPreview projectId={project.id} name={project.name} image={project.image} />
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -90,7 +90,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-solid px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-solid-hover"
             >
-              Live Project
+              {project.liveLabel ?? "Live Project"}
               <ExternalLink size={15} aria-hidden="true" />
             </a>
           ) : null}

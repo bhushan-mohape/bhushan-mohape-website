@@ -27,7 +27,7 @@ export function Projects() {
         <SectionHeading
           kicker="Projects"
           title="Featured Projects"
-          description="Real projects showcasing modern, responsive frontend development."
+          description="Live Android games, web apps and websites — designed, built and shipped end to end."
         />
 
         {projectCategories.length > 2 ? (
@@ -58,7 +58,7 @@ export function Projects() {
           {filteredProjects.map((project, i) => (
             <Reveal key={project.id} delay={(i % 2) * 80} className="h-full">
               <article className={CARD_CLASS}>
-                <ProjectPreview projectId={project.id} name={project.name} bordered={false} />
+                <ProjectPreview projectId={project.id} name={project.name} image={project.image} bordered={false} />
 
                 <div className={CARD_BODY_CLASS}>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
@@ -101,7 +101,7 @@ export function Projects() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full bg-accent-solid px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-solid-hover"
                       >
-                        Live Website
+                        {project.liveLabel ?? "Live Website"}
                         <ExternalLink size={15} aria-hidden="true" />
                       </a>
                     ) : null}
