@@ -27,6 +27,36 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'match-rush',
+    name: 'Match Rush',
+    category: 'Android Game',
+    summary: 'A fast matching-pairs arcade game — chain combos, clear the board and beat your best.',
+    description:
+      'Match Rush is a matching-pairs arcade game for Android: find pairs fast to build combo chains, break through ice and stone obstacles, and clear the board before time runs out. It plays fully offline, with all-original art, sound and music, and is live on Google Play.',
+    technologies: ['Kotlin', 'Jetpack Compose', 'Google AdMob'],
+    features: [
+      'Classic campaign of 100 levels, then endlessly generated levels',
+      'Time Rush, Endless and Daily Challenge modes',
+      'Combo chains, 5 power-ups, golden and gift pairs',
+      'Ice and stone obstacles, stars, coins and streaks',
+      'Fully offline with original art, sound and music',
+      'Ads with consent management (UMP), privacy policy and app-ads.txt',
+    ],
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.matchrush.game',
+    liveLabel: 'Google Play',
+    image: '/images/projects/match-rush.png',
+    githubUrl: '',
+    caseStudy: {
+      challenge:
+        'Turn a simple matching-pairs idea into an arcade game with enough depth to keep players coming back, with zero running cost.',
+      approach:
+        'Native Kotlin with Jetpack Compose for smooth UI-driven gameplay, a combo and power-up system for depth, and several modes for variety, with everything stored locally.',
+      solution:
+        'Shipped a 100-level campaign with endless generated levels, Time Rush, Endless and Daily Challenge modes, obstacles and power-ups, plus AdMob with GDPR consent and no backend.',
+      result: 'Live on Google Play in 178 countries after a closed test with real testers.',
+    },
+  },
+  {
     id: 'sneaky-props',
     name: 'Sneaky Props: Hide and Seek',
     category: 'Android Game',
